@@ -1,0 +1,265 @@
+  localStorage.clear()
+const employees = [
+  {
+    id: 1,
+    firstName: "Amit",
+    email: "e@e.com",
+    password: "123",
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 0,
+    },
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        taskTitle: "Prepare sales report",
+        taskDescription: "Create monthly sales performance report",
+        taskDate: "2026-03-15",
+        category: "Reporting",
+      },
+      {
+        active: true,
+        newTask: false,
+        completed: false,
+        failed: false,
+        taskTitle: "Client meeting",
+        taskDescription: "Attend meeting with potential client",
+        taskDate: "2026-03-16",
+        category: "Meeting",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskTitle: "Update CRM",
+        taskDescription: "Add new client information to CRM",
+        taskDate: "2026-03-10",
+        category: "Data Entry",
+      },
+    ],
+  },
+  {
+    id: 2,
+    firstName: "Priya",
+    email: "employee2@example.com",
+    password: "123",
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        taskTitle: "Design dashboard",
+        taskDescription: "Create analytics dashboard layout",
+        taskDate: "2026-03-17",
+        category: "Design",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskTitle: "Fix UI bug",
+        taskDescription: "Resolve navbar alignment issue",
+        taskDate: "2026-03-12",
+        category: "Development",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        taskTitle: "API integration",
+        taskDescription: "Integrate payment API",
+        taskDate: "2026-03-11",
+        category: "Backend",
+      },
+      {
+        active: true,
+        newTask: false,
+        completed: false,
+        failed: false,
+        taskTitle: "Code review",
+        taskDescription: "Review teammate's pull request",
+        taskDate: "2026-03-18",
+        category: "Development",
+      },
+    ],
+  },
+  {
+    id: 3,
+    firstName: "Rahul",
+    email: "employee3@example.com",
+    password: "123",
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 0,
+    },
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        taskTitle: "Market research",
+        taskDescription: "Analyze competitor products",
+        taskDate: "2026-03-19",
+        category: "Research",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskTitle: "Email campaign",
+        taskDescription: "Send promotional email to users",
+        taskDate: "2026-03-13",
+        category: "Marketing",
+      },
+      {
+        active: true,
+        newTask: false,
+        completed: false,
+        failed: false,
+        taskTitle: "Prepare presentation",
+        taskDescription: "Slides for product launch meeting",
+        taskDate: "2026-03-20",
+        category: "Presentation",
+      },
+    ],
+  },
+  {
+    id: 4,
+    firstName: "Sneha",
+    email: "employee4@example.com",
+    password: "123",
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        taskTitle: "Database backup",
+        taskDescription: "Perform weekly database backup",
+        taskDate: "2026-03-15",
+        category: "Maintenance",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskTitle: "Server monitoring",
+        taskDescription: "Check server uptime logs",
+        taskDate: "2026-03-12",
+        category: "DevOps",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        taskTitle: "Security patch",
+        taskDescription: "Apply security patch to system",
+        taskDate: "2026-03-11",
+        category: "Security",
+      },
+      {
+        active: true,
+        newTask: false,
+        completed: false,
+        failed: false,
+        taskTitle: "Optimize queries",
+        taskDescription: "Improve database query performance",
+        taskDate: "2026-03-21",
+        category: "Database",
+      },
+    ],
+  },
+  {
+    id: 5,
+    firstName: "Karan",
+    email: "employee5@example.com",
+    password: "123",
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 0,
+    },
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        taskTitle: "Customer support",
+        taskDescription: "Resolve support tickets",
+        taskDate: "2026-03-14",
+        category: "Support",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskTitle: "Feedback analysis",
+        taskDescription: "Analyze customer feedback data",
+        taskDate: "2026-03-10",
+        category: "Analysis",
+      },
+      {
+        active: true,
+        newTask: false,
+        completed: false,
+        failed: false,
+        taskTitle: "Documentation",
+        taskDescription: "Write user guide for new feature",
+        taskDate: "2026-03-22",
+        category: "Documentation",
+      },
+    ],
+  },
+];
+
+export const admin = [
+  {
+    id: 1,
+    firstName: "Admin",
+    email: "admin@example.com",
+    password: "123",
+  },
+];
+export const setLocalStorage = () => {
+  localStorage.setItem('employees', JSON.stringify(employees))
+  localStorage.setItem('admin', JSON.stringify(admin))
+  
+}
+export const getLocalStorage = () => {
+ const employees = JSON.parse(localStorage.getItem('employees'))
+ const admin = JSON.parse(localStorage.getItem('admin'))
+ console.log(employees, admin)
+ return {employees, admin }
+ 
+
+}
